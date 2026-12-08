@@ -1,0 +1,29 @@
+---
+const { avatar, name, messages, class: className, ...attrs } = Astro.props;
+const bubbles = [messages].flat();
+---
+
+<div
+  class:list={['chat chat-start', className]}
+  {...attrs}>
+  <div class="chat-image avatar">
+    <div class="w-10 rounded-full">
+      <img
+        alt=""
+        decoding="async"
+        height="192"
+        src={`/${avatar}.png`}
+        width="192"
+      />
+    </div>
+  </div>
+  {name && <div class="chat-header">{name}</div>}
+  <div class="col-start-2 flex flex-col items-start gap-1">
+    {bubbles.map((message, i) => (
+      <div
+        class:list={['chat-bubble min-h-0 rounded-2xl', i === bubbles.length - 1 ? 'rounded-es-none' : 'before:hidden']}>
+        {message}
+      </div>
+    ))}
+  </div>
+</div>

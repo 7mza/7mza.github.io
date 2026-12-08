@@ -146,14 +146,6 @@ h2 {
   @apply border-base-300 aspect-square w-[min(80vw,70vh,24rem)] overflow-hidden rounded-full border-2 shadow-2xl;
 }
 
-.idle {
-  height: 28rem;
-}
-
-.idle > img {
-  position: relative;
-}
-
 .idle-shadow {
   position: absolute;
   bottom: -0.5%;

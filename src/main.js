@@ -31,6 +31,27 @@ toggle.addEventListener('change', () => {
   }
 });
 
+const lang = document.getElementById('lang');
+if (lang) {
+  const idleImg = document.getElementById('idle-img');
+  const label = lang.querySelector('summary span');
+  lang.addEventListener('click', (e) => {
+    const pick = e.target.closest('button[data-lang]');
+    if (!pick) return;
+    idleImg.src = `/7mza_${pick.dataset.lang}.webp`;
+    document
+      .querySelectorAll('[data-lang-section]')
+      .forEach((section) => (section.hidden = section.dataset.langSection !== pick.dataset.lang));
+    label.textContent = pick.textContent.trim();
+    label.lang = pick.lang;
+    lang.querySelectorAll('button').forEach((b) => (b.ariaCurrent = b === pick ? 'true' : null));
+    lang.open = false;
+    lang.querySelector('summary').focus();
+  });
+  addEventListener('pointerdown', (e) => !lang.contains(e.target) && (lang.open = false));
+  addEventListener('keydown', (e) => e.key === 'Escape' && (lang.open = false));
+}
+
 const pops = document.querySelectorAll('details[name="pop"]');
 const clamp = (pop) => {
   const panel = pop.querySelector('.pop-panel');
