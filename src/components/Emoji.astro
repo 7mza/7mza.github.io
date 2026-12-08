@@ -1,0 +1,6 @@
+---
+const { name, char } = Astro.props;
+---
+
+{/* prettier-ignore */}
+<><img class="inline-block size-[1.2em] align-[-0.15em] motion-reduce:hidden" alt={char} decoding="async" height="64" loading="lazy" src={`/${name}.webp`} width="64" /><span class="hidden motion-reduce:inline">{char}</span></>

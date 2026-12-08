@@ -1,0 +1,16 @@
+---
+const { title, items } = Astro.props;
+---
+
+<details
+  class="pop"
+  name="pop">
+  <summary class="pop-title">
+    <span>{title}</span>
+  </summary>
+  <div class="pop-panel">
+    {[...items].map((item) => (
+      <span class="badge badge-ghost badge-sm">{item}</span>
+    ))}
+  </div>
+</details>

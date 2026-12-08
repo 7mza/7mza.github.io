@@ -2,6 +2,9 @@
 import '../main.css';
 import { now, shortDate, timezone } from '../date.js';
 import { GITHUB, HANDLE, HOME, NAME, REPO, SITE, TITLE } from '../seo.js';
+import Sep from '../components/Sep.astro';
+
+const MUG = ['blurry office wall', 'crossed arms', 'fluorescent smile', '&', 'radiating synergy!'];
 
 const { title, description, ogType = 'profile' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -20,6 +23,14 @@ const isIndex = Astro.url.pathname === '/';
       content="light dark"
       name="color-scheme"
     />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {
+        /* storage blocked */
+      }
+    </script>
     <title>{title}</title>
     <meta
       content={description}
@@ -129,11 +140,9 @@ const isIndex = Astro.url.pathname === '/';
               <p
                 class="mug"
                 data-nosnippet>
-                <span>blurry office wall</span>
-                <span>crossed arms</span>
-                <span>fluorescent smile</span>
-                <span>&amp;</span>
-                <span>radiating synergy!</span>
+                {MUG.map((line) => (
+                  <span>{line}</span>
+                ))}
               </p>
             </div>
           </button>
@@ -195,17 +204,9 @@ const isIndex = Astro.url.pathname === '/';
               class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm tracking-wide opacity-80 md:text-base md:tracking-normal"
               data-nosnippet>
               <span>Freelance, B2B</span>
-              <span
-                class="opacity-40"
-                aria-hidden="true">
-                /
-              </span>
+              <Sep />
               <span>Remote, {timezone}</span>
-              <span
-                class="opacity-40"
-                aria-hidden="true">
-                /
-              </span>
+              <Sep />
               <a
                 class="link"
                 href="mailto:7mza.venomous773@aleeas.com">
@@ -250,33 +251,19 @@ const isIndex = Astro.url.pathname === '/';
         class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-4 text-sm opacity-70 md:px-6"
         data-nosnippet>
         <span>{HANDLE}</span>
-        <span
-          class="opacity-40"
-          aria-hidden="true">
-          /
-        </span>
+        <Sep />
         <span>
           build <time datetime={now.toISOString()}>{shortDate(now)}</time>
         </span>
-        <span
-          class="opacity-40"
-          aria-hidden="true">
-          /
-        </span>
-        <span>
-          <a
-            class="link link-hover flex items-center gap-1.5"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.cloudflare.com/web-analytics">
-            Cloudflare Analytics
-          </a>
-        </span>
-        <span
-          class="opacity-40"
-          aria-hidden="true">
-          /
-        </span>
+        <Sep />
+        <a
+          class="link link-hover"
+          href="https://www.cloudflare.com/web-analytics"
+          rel="noopener noreferrer"
+          target="_blank">
+          Cloudflare Analytics
+        </a>
+        <Sep />
         <a
           class="link link-hover flex items-center gap-1.5"
           href={REPO}
@@ -289,11 +276,7 @@ const isIndex = Astro.url.pathname === '/';
           </svg>
           src
         </a>
-        <span
-          class="opacity-40"
-          aria-hidden="true">
-          /
-        </span>
+        <Sep />
         <button
           class="link link-hover flex items-center gap-1.5"
           id="linkedin-bait"
@@ -312,12 +295,12 @@ const isIndex = Astro.url.pathname === '/';
       id="zoom"
       aria-hidden="true">
       <div class="zoom-img">
-        <p class="mug">
-          <span>blurry office wall</span>
-          <span>crossed arms</span>
-          <span>fluorescent smile</span>
-          <span>&amp;</span>
-          <span>radiating synergy!</span>
+        <p
+          class="mug"
+          data-nosnippet>
+          {MUG.map((line) => (
+            <span>{line}</span>
+          ))}
         </p>
       </div>
     </div>

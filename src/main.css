@@ -329,16 +329,6 @@ details > summary:focus-visible {
     backdrop-filter: blur(12px);
   }
 
-  /* eslint-disable-next-line css/use-baseline */
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    .pop-panel {
-      background-color: var(--color-base-100);
-      backdrop-filter: none;
-    }
-  }
-}
-
-@supports (backdrop-filter: blur(1px)) {
   .zoom {
     background-color: color-mix(in oklab, black 35%, transparent);
     backdrop-filter: blur(12px);
@@ -346,6 +336,7 @@ details > summary:focus-visible {
 
   /* eslint-disable-next-line css/use-baseline */
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .pop-panel,
     .zoom {
       background-color: var(--color-base-100);
       backdrop-filter: none;

@@ -2,27 +2,23 @@ const LIGHT_THEME = 'solarized-light';
 const DARK_THEME = 'solarized-dark';
 const THEME_KEY = 'theme';
 
+const root = document.documentElement;
 const toggle = document.getElementById('theme-toggle');
 const system = matchMedia('(prefers-color-scheme: dark)');
 const apply = (dark) => {
-  document.documentElement.dataset.theme = dark ? DARK_THEME : LIGHT_THEME;
+  root.dataset.theme = dark ? DARK_THEME : LIGHT_THEME;
   toggle.checked = dark;
 };
 const followSystem = (e) => apply(e.matches);
-let stored = null;
-try {
-  stored = localStorage.getItem(THEME_KEY);
-} catch {
-  /* storage blocked */
-}
+const stored = root.dataset.theme;
 apply(stored ? stored === DARK_THEME : system.matches);
 if (!stored) system.addEventListener('change', followSystem);
 let themingTimer;
 toggle.addEventListener('change', () => {
   system.removeEventListener('change', followSystem);
-  document.documentElement.classList.add('theming');
+  root.classList.add('theming');
   clearTimeout(themingTimer);
-  themingTimer = setTimeout(() => document.documentElement.classList.remove('theming'), 150);
+  themingTimer = setTimeout(() => root.classList.remove('theming'), 150);
   apply(toggle.checked);
   try {
     localStorage.setItem(THEME_KEY, toggle.checked ? DARK_THEME : LIGHT_THEME);
@@ -146,23 +142,13 @@ const CERT_ROLES = [
   'Director',
 ];
 const CERT_OVERFLOW = 'Maximum Call Stack Certification!';
-const CERT_DEEP = [
-  'Keep going?',
-  /*'Certified Certifier',
-  'Certification Auditor',
-  'Auditor of Certification Auditors',
-  'Certified Trainer of Certified Trainers',
-  'Certification Renewal Certification',
-  'Certified Certification Renewal Certifier',
-  'Keep going?',*/
-  CERT_OVERFLOW,
-];
+const CERT_DEEP = ['Keep going?', CERT_OVERFLOW];
 
 const pick = (array) => array[Math.floor(Math.random() * array.length)];
 let lastCert;
 const nextCert = (depth) => {
   if (depth <= CERT_REAL.length) return CERT_REAL[depth - 1];
-  if (depth > 10) return CERT_DEEP[(depth - 11) % CERT_DEEP.length];
+  if (depth > 10) return CERT_DEEP[depth - 11];
   let cert;
   do {
     cert = `${pick(CERT_RANKS)} ${pick(CERT_TOPICS)} ${pick(CERT_ROLES)}`;
