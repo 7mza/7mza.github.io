@@ -51,9 +51,9 @@ if (lang) {
 const pops = document.querySelectorAll('details[name="pop"]');
 const clamp = (pop) => {
   const panel = pop.querySelector('.pop-panel');
-  panel.style.left = '0px';
-  const overflow = panel.getBoundingClientRect().right - pop.closest('ul').getBoundingClientRect().right;
-  if (overflow > 0) panel.style.left = `${-overflow}px`;
+  const ul = pop.closest('ul').getBoundingClientRect();
+  panel.style.maxWidth = `min(16rem, ${ul.width}px)`;
+  panel.style.left = `${Math.min(0, ul.right - pop.getBoundingClientRect().left - panel.offsetWidth)}px`;
 };
 const clampOpen = () => pops.forEach((pop) => pop.open && clamp(pop));
 pops.forEach((pop) => pop.addEventListener('toggle', () => pop.open && clamp(pop)));
